@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> GtoneInge - Ingénieur du Son / Formateur </title>
+    <style>
+        :root {
+            --bg: #f4f4f2;
+            --surface: #ffffff;
+            --surface-soft: #f8f8f7;
+            --text: #111111;
+            --muted: #676767;
+            --line: #e7e7e7;
+            --shadow: 0 18px 44px rgba(0, 0, 0, 0.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: linear-gradient(180deg, #fbfbfb 0%, var(--bg) 100%);
+        }
+        
+        header {
+            background: linear-gradient(180deg, #121212 0%, #050505 100%);
+            color: #fff;
+            padding: 100px 20px 88px;
+            text-align: center;
+        }
+        
+        .logo-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 210px;
+            height: auto;
+            margin: 0 auto 24px;
+            background: transparent;
+            overflow: visible;
+            padding: 0;
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .logo-fallback {
+            width: 210px;
+            height: 110px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #111 0%, #303030 100%);
+            color: #ffffff;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            box-shadow: var(--shadow);
+        }
+        
+        header h1 {
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            margin-bottom: 8px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 0.9rem;
+            color: #cfcfd3;
+            letter-spacing: 0.36em;
+            text-transform: uppercase;
+        }
+        
+        nav {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(12px);
+            padding: 18px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            border-bottom: 1px solid var(--line);
+            z-index: 10;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+        }
+        
+        nav a:hover {
+            color: #666;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 72px 20px 40px;
+        }
+        
+        section {
+            margin-bottom: 84px;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h2 {
+            font-size: 1.55rem;
+            margin-bottom: 28px;
+            color: var(--text);
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            font-weight: 700;
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        
+        .service-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+            padding: 34px 26px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 154px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: "";
+            position: absolute;
+            inset: auto -20% -40% auto;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(17,17,17,0.08) 0%, rgba(17,17,17,0) 70%);
+            pointer-events: none;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 48px rgba(0,0,0,0.12);
+            background: linear-gradient(180deg, #111 0%, #0a0a0a 100%);
+        }
+        
+        .service-card h3 {
+            color: var(--text);
+            margin: 0;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-family: "Helvetica Neue", "Arial Narrow", Arial, sans-serif;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card:hover h3 {
+            color: #ffffff;
+        }
+        
+        .portfolio {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .portfolio-item {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .portfolio-item h3 {
+            color: var(--text);
+            margin-bottom: 0;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+        
+        .portfolio-item audio {
+            width: 100%;
+            accent-color: #111;
+        }
+
+        .portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text);
+            background: #111;
+            color: #fff;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .portfolio-link:hover {
+            transform: translateY(-1px);
+            opacity: 0.88;
+        }
+        
+        footer {
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding: 32px;
+            margin-top: 60px;
+        }
+        
+        footer p {
+            margin-bottom: 8px;
+        }
+        
+        .contact-info {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        
+        .contact-card {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 24px 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            box-shadow: var(--shadow);
+            justify-content: center;
+            min-height: 146px;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.10);
+            background: #111;
+            color: #fff;
+        }
+        
+        .contact-card strong {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+        }
+        
+        .contact-card span {
+            color: inherit;
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        .video-section {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .video-frame {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #111;
+            border: 1px solid var(--line);
+        }
+
+        .video-frame video,
+        .video-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            background: linear-gradient(135deg, #111 0%, #1f1f1f 55%, #060606 100%);
+            color: #ffffff;
+            font-size: clamp(1rem, 2.2vw, 1.18rem);
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-box">
+            <div class="logo-fallback" aria-label="Logo GtoneInge">GT</div>
+        </div>
+        <h1>GtoneInge</h1>
+        <p>Mixing &amp; Mastering</p>
+    </header>
+    
+    <nav>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <section id="presentation" class="reveal">
+            <h2>Présentation</h2>
+            <div class="video-section">
+                <div class="video-frame">
+                    <div class="video-placeholder">
+                        Présentation vidéo à venir<br>
+                        <span style="font-size: 0.78rem; letter-spacing: 0.12em; opacity: 0.82;">Ajoutez votre fichier vidéo dans le dossier du site.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="services" class="reveal">
+            <h2>Services</h2>
+            <div class="services">
+                <a class="service-card reveal" href="contact.html?service=Mixing">
+                    <h3>Mixing</h3>
+                </a>
+                <a class="service-card reveal" href="contact.html?service=Mastering">
+                    <h3>Mastering</h3>
+                </a>
+                <a class="service-card reveal" href="contact.html?service=Visio%20/%20Conseils">
+                    <h3>Visio / Conseils</h3>
+                </a>
+            </div>
+        </section>
+        
+        <section id="portfolio" class="reveal">
+            <h2>Mix / Master</h2>
+            <div class="portfolio">
+                <div class="portfolio-item reveal">
+                    <h3>Mya Jazzi - Je t'aime Algérie</h3>
+                    <a class="portfolio-link" href="https://www.youtube.com/watch?v=v6Eg8Ivt4g8" target="_blank" rel="noreferrer">Voir sur YouTube</a>
+                </div>
+                <div class="portfolio-item reveal">
+                    <h3>Alkpote - Mafiano feat. Tunisiano, Brulux, Sadek, Cappuccino</h3>
+                    <a class="portfolio-link" href="https://www.youtube.com/watch?v=snvnRXYuu4I" target="_blank" rel="noreferrer">Voir sur YouTube</a>
+                </div>
+                <div class="portfolio-item reveal">
+                    <h3>Beka - C'est Puissant</h3>
+                    <a class="portfolio-link" href="https://www.youtube.com/watch?v=lZBftlw6rdo" target="_blank" rel="noreferrer">Voir sur YouTube</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="reveal">
+            <h2>Contact</h2>
+            <div class="contact-info">
+                <p>Choisissez votre canal de contact :</p>
+                <div class="contact-grid">
+                    <a class="contact-card reveal" href="https://www.instagram.com/GtoneInge/" target="_blank" rel="noopener noreferrer">
+                        <strong>Instagram</strong>
+                        <span>@GtoneInge</span>
+                    </a>
+                    <a class="contact-card reveal" href="https://wa.me/33617109044?text=Bonjour%20GtoneInge%2C%20je%20souhaite%20plus%20d%27informations." target="_blank" rel="noopener noreferrer">
+                        <strong>WhatsApp</strong>
+                        <span>06 17 10 90 44</span>
+                    </a>
+                    <a class="contact-card reveal" href="mailto:gtoneinge@gmail.com">
+                        <strong>Email</strong>
+                        <span>gtoneinge@gmail.com</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer class="reveal">
+        <p>&copy; 2026 Professional Audio Engineer</p>
+        <p>Quality Sound, Professional Service</p>
+    </footer>
+
+    <script>
+        const revealItems = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        revealItems.forEach((item) => observer.observe(item));
+    </script>
+</body>
+</html>
