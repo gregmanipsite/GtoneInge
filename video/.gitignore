@@ -1,2 +1,5 @@
 node_modules/
 out/
+# Rushes stay local: the repository is public
+public/assets/*
+!public/assets/.gitkeep
