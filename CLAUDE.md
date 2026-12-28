@@ -15,5 +15,6 @@ Le dépôt est public : ces vidéos ne doivent jamais être commitées. `monteur
 ## Outils
 
 - `video/` : projet Remotion (motion design en code). `npm run studio` pour prévisualiser, `npm run render` pour rendre.
+- `hyperframes/` : HyperFrames (HTML → vidéo), autre moteur de motion design. Voir `hyperframes/README.md`.
 - `video/public/sfx/` : banque d'effets sonores (earshot et enregistrements CC0), voir `video/public/sfx/README.md`.
 - Rends les aperçus de travail dans `video/out/`, et la version finie dans `monteur IA/exports/`.

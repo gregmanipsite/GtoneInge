@@ -1,0 +1,8 @@
+node_modules/
+out/
+renders/
+.hyperframes/
+# Le dépôt est public : pas de vidéo ici, les rushes vont dans « monteur IA »
+*.mov
+*.mp4
+*.webm

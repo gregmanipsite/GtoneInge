@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b0b10;
+        --ink: #ffffff;
+        --font-display: sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+      }
+      #title {
+        color: var(--ink);
+        font-size: 150px;
+        font-weight: 900;
+      }
+      #bars {
+        position: absolute;
+        left: 190px;
+        top: 480px;
+        width: 700px;
+        height: 300px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .bar {
+        width: 40px;
+        height: 300px;
+        border-radius: 8px;
+        background: linear-gradient(#e83fd0, #35b6f2);
+        transform-origin: bottom;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="3"
+      data-width="1080"
+      data-height="1920"
+    >
+      <h1 id="title" class="clip" data-start="0" data-duration="3" data-track-index="0">GTONE</h1>
+      <div id="bars" class="clip" data-start="0" data-duration="3" data-track-index="1"></div>
+      <!-- pics des sons : whoosh a 0,04 s, logo a 0,30 s du debut du fichier -->
+      <audio id="sfx-whoosh" src="assets/whoosh.wav" data-start="0.2" data-duration="0.3" data-track-index="2" data-volume="0.9"></audio>
+      <audio id="sfx-logo" src="assets/logo.wav" data-start="0.7" data-duration="0.47" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const bars = document.getElementById("bars");
+      for (let i = 0; i < 12; i++) {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bars.appendChild(bar);
+        // Niveaux calcules (pas de hasard) : le rendu est identique a chaque fois.
+        const steps = Array.from({ length: 12 }, (_, k) => ({
+          scaleY: 0.2 + 0.8 * Math.abs(Math.sin(k * 1.3 + i * 0.9)),
+          duration: 0.25,
+          ease: "sine.inOut",
+        }));
+        tl.fromTo(bar, { scaleY: 0.1 }, { keyframes: steps }, 0);
+      }
+      tl.fromTo("#title", { x: 1100 }, { x: 0, duration: 0.5, ease: "power4.out" }, 0.2);
+      tl.fromTo("#title", { scale: 1 }, { scale: 1.15, duration: 0.08, yoyo: true, repeat: 1 }, 0.95);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
