@@ -7,7 +7,8 @@
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts",
     "test-render": "remotion render src/index.ts Test out/test.mp4",
-    "olivier": "remotion render src/olivier/index.tsx Olivier out/olivier_raw.mp4 --crf 15 && node scripts/olivier/export.mjs"
+    "olivier": "remotion render src/olivier/index.tsx Olivier out/olivier_raw.mp4 --crf 15 && node scripts/olivier/export.mjs",
+    "olivier:max": "remotion render src/olivier/index.tsx OlivierMax out/max_raw.mp4 --gl swangle --crf 12 --timeout 90000 && node scripts/olivier/export_max.mjs"
   },
   "keywords": [],
   "author": "",
@@ -28,10 +29,12 @@
     "lottie-web": "^5.13.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "^4.0.550"
+    "remotion": "^4.0.550",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
+    "@types/three": "^0.170.0",
     "typescript": "^7.0.2"
   }
 }

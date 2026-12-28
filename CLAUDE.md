@@ -19,3 +19,4 @@ Le dépôt est public : ces vidéos ne doivent jamais être commitées. `monteur
 - `video/public/sfx/` : banque d'effets sonores (earshot et enregistrements CC0), voir `video/public/sfx/README.md`.
 - Rends les aperçus de travail dans `video/out/`, et la version finie dans `monteur IA/exports/`.
 - `video/src/olivier/` : exemple de montage hyper dynamique (détourage, scènes en motion design, effets calés sur le tempo). `python scripts/olivier/prepare.py` puis `npm run olivier` depuis `video/`. `kit.tsx` contient les éléments réutilisables pour les prochains montages.
+- Version « à fond » du même montage : `npm run olivier:max`. Mondes 3D (three.js) dans `worlds.ts`, moteur dans `gl.tsx`, beat ajouté par `scripts/olivier/7_beat.py`, effets sur l'image entière par `scripts/olivier/8_fx.py`. C'est le niveau d'énergie que l'utilisateur demande : hyper dynamique, motion design total. Ne jamais déformer les visages.

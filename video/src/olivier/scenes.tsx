@@ -6,7 +6,7 @@ const DROP = 300; // la chanteuse détourée descend de 300 px : place au titre 
 const inv = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], clamp);
 
 /** Chanteuse en autocollant, avec zoom autour du visage et rebond sur les temps. */
-const Star: React.FC<{ f: number; dy?: number; dx?: number; zoom?: number; rot?: number; layer?: "stk" | "cut"; bump?: number; filter?: string }> = ({
+export const Star: React.FC<{ f: number; dy?: number; dx?: number; zoom?: number; rot?: number; layer?: "stk" | "cut"; bump?: number; filter?: string }> = ({
   f, dy = DROP, dx = 0, zoom = 1.04, rot = 0, layer = "stk", bump = 0.035, filter,
 }) => {
   const h = head(f);
@@ -217,7 +217,7 @@ const House: React.FC<{ f: number; at: number; wall: string; roof: string }> = (
   );
 };
 /** Cabriolet vu de face : la carrosserie cache le bas du détourage. */
-const Car: React.FC<{ f: number; t: number; at: number }> = ({ f, t, at }) => {
+export const Car: React.FC<{ f: number; t: number; at: number }> = ({ f, t, at }) => {
   const h = head(f);
   const z = 0.74, steer = Math.sin(t / 8);
   const bump = Math.abs(Math.sin(t * 0.9)) * 9 + 14 * kick(f);
@@ -285,7 +285,7 @@ const SEASONS = [
     <svg width={70 + r * 60} height={70 + r * 60} viewBox="-50 -50 100 100">{[0, 60, 120].map((q) => <path key={q} d="M0 -46 V46 M-14 -36 L0 -22 L14 -36 M-14 36 L0 22 L14 36" transform={`rotate(${q})`} stroke="white" strokeWidth={9} fill="none" strokeLinecap="round" />)}</svg>
   ) },
 ];
-const Season: React.FC<{ i: number; at: number; text?: boolean; zoom?: number; children?: React.ReactNode }> = ({ i, at, text = true, zoom = 1.05, children }) => {
+export const Season: React.FC<{ i: number; at: number; text?: boolean; zoom?: number; children?: React.ReactNode }> = ({ i, at, text = true, zoom = 1.05, children }) => {
   const f = useCurrentFrame();
   const s = SEASONS[i];
   return (

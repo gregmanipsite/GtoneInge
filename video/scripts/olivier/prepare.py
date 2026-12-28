@@ -4,6 +4,7 @@ Windows, Mac ou Linux. Rien de tout cela n'est envoyé sur GitHub (dépôt publi
   pip install opencv-python-headless onnxruntime librosa soundfile scipy
   python scripts/olivier/prepare.py       (depuis le dossier video)
   npm run olivier                         (rendu, dans monteur IA/exports)
+  npm run olivier:max                     (version « à fond » : 3D, beat, effets)
 """
 import os, shutil, subprocess, sys, urllib.request
 from pathlib import Path
@@ -27,3 +28,4 @@ run("3_audio.py")                                # raccord musical exact : 96 te
 shutil.copy(work / "edit.wav", out / "song.wav")
 run("4_frames.py")                               # plan d'origine, détourage, autocollant
 run("5_spectrum.py")                             # spectre pour les animations
+run("7_beat.py")                                 # version « à fond » : beat ajouté à la chanson
