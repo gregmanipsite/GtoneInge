@@ -37,6 +37,9 @@ export const SFX = {
   type: { src: "sfx/film/type.wav", dur: 0.3, peak: 0.013 }, // frappe de clavier mécanique
   whoosh: { src: "sfx/film/whoosh.wav", dur: 0.305, peak: 0.045 }, // whoosh rapide (bâton fendant l'air)
   whoosh_soft: { src: "sfx/film/whoosh_soft.wav", dur: 0.422, peak: 0.3 }, // whoosh doux (coup de balai)
+  real_whoosh_air: { src: "sfx/openverse/whoosh_air.wav", dur: 0.49, peak: 0.068 }, // swoosh d'air court
+  real_whoosh_deep: { src: "sfx/openverse/whoosh_deep.wav", dur: 3.156, peak: 0.527 }, // whoosh profond et long
+  real_whoosh_swipe: { src: "sfx/openverse/whoosh_swipe.wav", dur: 0.448, peak: 0.058 }, // swipe rapide
 } as const;
 
 export type SfxName = keyof typeof SFX;

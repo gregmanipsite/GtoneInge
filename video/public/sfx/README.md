@@ -58,8 +58,22 @@ la plupart des coupes n'ont pas besoin de son.
 | `whoosh` | `film/whoosh.wav` | 0.30 s | 0.04 s | whoosh rapide (bâton fendant l'air) |
 | `whoosh_soft` | `film/whoosh_soft.wav` | 0.42 s | 0.30 s | whoosh doux (coup de balai) |
 
+## Vrais enregistrements (Openverse / Freesound, CC0)
+
+| clé | fichier | durée | pic | description |
+|---|---|---|---|---|
+| `real_whoosh_air` | `openverse/whoosh_air.wav` | 0.49 s | 0.07 s | swoosh d'air court |
+| `real_whoosh_deep` | `openverse/whoosh_deep.wav` | 3.16 s | 0.53 s | whoosh profond et long |
+| `real_whoosh_swipe` | `openverse/whoosh_swipe.wav` | 0.45 s | 0.06 s | swipe rapide |
+
 ## Licences
 
 - **earshot** (`film/`, `extras/`) : sons générés en code par [earshot](https://github.com/Leonxlnx/earshot),
   libres de tout usage, commercial compris, sans mention obligatoire. Les sons réalistes sont de nouvelles prises
   calculées à partir d'enregistrements du domaine public.
+- **Openverse** (`openverse/`) : enregistrements Freesound sous licence CC0 (domaine public), aucune mention
+  obligatoire. Sources, pour mémoire :
+
+  - `real_whoosh_air` : « Swosh swoosh whoosh air sound, free, high quality » par qubodup, CC0 1.0, https://freesound.org/people/qubodup/sounds/60026
+  - `real_whoosh_deep` : « Deep Whoosh #1 » par Kinoton, CC0 1.0, https://freesound.org/people/Kinoton/sounds/351256
+  - `real_whoosh_swipe` : « Swipe Whoosh » par qubodup, CC0 1.0, https://freesound.org/people/qubodup/sounds/60007
