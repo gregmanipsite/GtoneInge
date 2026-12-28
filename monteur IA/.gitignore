@@ -1,0 +1,6 @@
+# Les vidéos restent sur ton ordinateur : le dépôt est public.
+# Seuls les dossiers (et ce fichier) sont envoyés sur GitHub.
+RUSH/*
+références/*
+exports/*
+!*/.gitkeep
