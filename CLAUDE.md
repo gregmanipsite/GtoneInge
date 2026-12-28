@@ -18,3 +18,4 @@ Le dépôt est public : ces vidéos ne doivent jamais être commitées. `monteur
 - `hyperframes/` : HyperFrames (HTML → vidéo), autre moteur de motion design. Voir `hyperframes/README.md`.
 - `video/public/sfx/` : banque d'effets sonores (earshot et enregistrements CC0), voir `video/public/sfx/README.md`.
 - Rends les aperçus de travail dans `video/out/`, et la version finie dans `monteur IA/exports/`.
+- `video/src/olivier/` : exemple de montage hyper dynamique (détourage, scènes en motion design, effets calés sur le tempo). `python scripts/olivier/prepare.py` puis `npm run olivier` depuis `video/`. `kit.tsx` contient les éléments réutilisables pour les prochains montages.

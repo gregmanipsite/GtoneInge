@@ -6,7 +6,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts",
-    "test-render": "remotion render src/index.ts Test out/test.mp4"
+    "test-render": "remotion render src/index.ts Test out/test.mp4",
+    "olivier": "remotion render src/olivier/index.tsx Olivier out/olivier_raw.mp4 --crf 15 && node scripts/olivier/export.mjs"
   },
   "keywords": [],
   "author": "",
